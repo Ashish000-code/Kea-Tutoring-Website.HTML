@@ -241,6 +241,66 @@
   .why-item p{ font-size:0.92rem; color:rgba(243,239,226,0.72); }
   @media (max-width:700px){ .why-grid{grid-template-columns:1fr;} }
 
+  /* ---------- FOUNDERS ---------- */
+  .founders-grid{
+    display:grid; grid-template-columns:repeat(3,1fr); gap:36px;
+  }
+  @media (max-width:820px){ .founders-grid{grid-template-columns:1fr; max-width:360px; margin:0 auto;} }
+
+  .founder-card{
+    display:flex; flex-direction:column; align-items:center;
+    text-align:center;
+  }
+  .founder-photo{
+    width:132px; height:132px; border-radius:50%;
+    background:linear-gradient(150deg, var(--moss) 0%, var(--forest) 100%);
+    display:flex; align-items:center; justify-content:center;
+    margin-bottom:20px;
+    border:3px solid var(--paper-warm);
+    box-shadow:0 0 0 1px rgba(34,38,30,0.1);
+    flex-shrink:0;
+    position:relative;
+  }
+  .founder-photo svg{ width:52px; height:52px; stroke:rgba(243,239,226,0.75); fill:none; stroke-width:1.5; }
+
+  .founder-name{
+    font-family:'Bitter', serif; font-weight:700; font-size:1.1rem;
+    color:var(--forest);
+    outline:none;
+    padding:2px 6px; border-radius:3px;
+    min-width:60px;
+  }
+  .founder-role{
+    font-family:'JetBrains Mono', monospace; font-size:0.7rem;
+    letter-spacing:0.08em; text-transform:uppercase;
+    color:var(--scarlet);
+    margin:6px 0 14px;
+    outline:none;
+    padding:2px 6px; border-radius:3px;
+  }
+  .founder-bio{
+    font-size:0.92rem; color:var(--ink); opacity:0.75;
+    outline:none;
+    padding:8px 10px; border-radius:6px;
+    border:1px dashed rgba(34,38,30,0.2);
+    min-height:70px;
+    max-width:280px;
+    transition:border-color .2s, background .2s;
+  }
+  .founder-bio:hover{ border-color:rgba(34,38,30,0.35); }
+  .founder-bio:focus{
+    border-color:var(--teal);
+    border-style:solid;
+    background:#fff;
+  }
+  .founder-name:focus, .founder-role:focus{
+    background:rgba(44,110,107,0.08);
+  }
+  .founder-bio[data-placeholder]:empty::before{
+    content: attr(data-placeholder);
+    opacity:0.55;
+  }
+
   /* ---------- TUTORS ---------- */
   .tutor-section{
     display:grid; grid-template-columns:1.1fr 0.9fr; gap:64px; align-items:center;
@@ -329,6 +389,7 @@
     <div class="nav-links">
       <a href="#how">How it works</a>
       <a href="#services">Services</a>
+      <a href="#founders">Team</a>
       <a href="#tutors">Tutors</a>
       <a href="#contact" class="nav-cta">Find a Tutor</a>
     </div>
@@ -342,7 +403,7 @@
     <p class="lead">We match students with vetted, qualified tutors for personalized academic support and SAT preparation, then manage the entire experience — from tutor recruitment to student success.</p>
     <div class="hero-ctas">
       <a href="#contact" class="btn btn-primary">Find a Tutor</a>
-      <a href="#tutors" class="btn btn-ghost">Become a Tutor</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAyNCUxh9zCwwg1c-KDUuIpZKK7lPctmYScyQit6wfUgT8Mw/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn btn-ghost">Become a Tutor</a>
     </div>
     <div class="badge-row">
       <span class="badge">VETTED TUTORS</span>
@@ -437,6 +498,42 @@
   </div>
 </section>
 
+<section class="section" id="founders">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Meet the team</div>
+      <h2>Meet the Founder</h2>
+      <p>Click any name, title, or bio below to edit it directly.</p>
+    </div>
+    <div class="founders-grid">
+      <div class="founder-card">
+        <div class="founder-photo">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        </div>
+        <div class="founder-name" contenteditable="true">Founder Name</div>
+        <div class="founder-role" contenteditable="true">Founder & CEO</div>
+        <div class="founder-bio" contenteditable="true" data-placeholder="Type a short bio here — background, why they started Kea Learning, what they're focused on."></div>
+      </div>
+      <div class="founder-card">
+        <div class="founder-photo">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        </div>
+        <div class="founder-name" contenteditable="true">Co-Founder Name</div>
+        <div class="founder-role" contenteditable="true">Co-Founder</div>
+        <div class="founder-bio" contenteditable="true" data-placeholder="Type a short bio here — background, why they started Kea Learning, what they're focused on."></div>
+      </div>
+      <div class="founder-card">
+        <div class="founder-photo">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
+        </div>
+        <div class="founder-name" contenteditable="true">Team Member Name</div>
+        <div class="founder-role" contenteditable="true">Head of Tutoring</div>
+        <div class="founder-bio" contenteditable="true" data-placeholder="Type a short bio here — background, why they started Kea Learning, what they're focused on."></div>
+      </div>
+    </div>
+  </div>
+</section>
+
 <section class="section" id="tutors">
   <div class="wrap tutor-section">
     <div class="tutor-copy">
@@ -448,7 +545,7 @@
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg> Scheduling and admin handled for you</li>
         <li><svg viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg> Ongoing support from the Kea team</li>
       </ul>
-      <a href="#contact" class="btn" style="background:var(--teal); color:#fff;">Apply to Tutor</a>
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSfAyNCUxh9zCwwg1c-KDUuIpZKK7lPctmYScyQit6wfUgT8Mw/viewform?usp=publish-editor" target="_blank" rel="noopener" class="btn" style="background:var(--teal); color:#fff;">Apply to Tutor</a>
     </div>
     <div class="tutor-panel">
       <div class="eyebrow">Tutor recruitment</div>
